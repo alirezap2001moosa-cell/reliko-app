@@ -191,12 +191,12 @@ function sendMessage(){
  a.className='msg bot';
  
 const q=value.replace(/\s+/g,' ').trim();
-a.textContent=/(سازنده|خالق|چه کسی ساخت|کی ساخت|توسعه‌دهنده)/.test(q)
+const isCreator=/سازنده|خالق|چه کسی ساخت|کی ساخت|توسعه دهنده|توسعه‌دهنده/.test(q);
+a.textContent=isCreator
 ?'من توسط علیرضا موسی‌پور ساخته شده‌ام. ❤️'
-:'برای پاسخ‌گویی هوشمند، باید موتور هوش مصنوعی رلیکو متصل شود.';
-
+:'پیام شما دریافت شد! برای پاسخ هوشمند باید موتور هوش مصنوعی رلیکو متصل شود. ❤️';
  box.appendChild(a);
- input.value='';
+ input.value=''
  box.scrollTop=box.scrollHeight;
 }
 document.getElementById('question').addEventListener('keydown',e=>{
