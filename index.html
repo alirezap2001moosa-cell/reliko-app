@@ -108,5 +108,15 @@ recognition.onerror=()=>alert('دسترسی میکروفون یا تشخیص ص�
 recognition.start();
 }
 </script>
+  
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .catch(error => console.log('Reliko:', error));
+  });
+}
+</script>
+
 </body>
 </html>
