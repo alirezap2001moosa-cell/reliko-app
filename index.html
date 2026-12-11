@@ -189,7 +189,12 @@ function sendMessage(){
  box.appendChild(u);
  const a=document.createElement('div');
  a.className='msg bot';
- a.textContent='پیام شما دریافت شد! برای پاسخ هوشمند واقعی باید موتور هوش مصنوعی رلیکو متصل شود. ❤️';
+ 
+const q=value.replace(/\s+/g,' ').trim();
+a.textContent=/(سازنده|خالق|چه کسی ساخت|کی ساخت|توسعه‌دهنده)/.test(q)
+?'من توسط علیرضا موسی‌پور ساخته شده‌ام. ❤️'
+:'برای پاسخ‌گویی هوشمند، باید موتور هوش مصنوعی رلیکو متصل شود.';
+
  box.appendChild(a);
  input.value='';
  box.scrollTop=box.scrollHeight;
